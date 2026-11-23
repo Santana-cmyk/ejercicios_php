@@ -18,25 +18,31 @@
             color: green;
         }
     </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
 <body>
-    <h1>Calcula y muestra los divisores de un número</h1>
-    <h2>Daniel Santana Bueno</h2>
+    <header class="p-3 bg-light">
+        <h1 class="h3 mb-0">Calcula y muestra los divisores de un número</h1>
+        <h2 class="h5 mb-0">Daniel Santana Bueno</h2>
+        <a href="index.html">Volver a la relación 1</a>
+    </header>
+    <main class="container py-4">
 
-    <?php
-    $num = 10;
+        <?php
+        $num = 10;
 
-    echo "<h3>Divisores del número $num</h3>";
+        echo "<h3>Divisores del número $num</h3>";
 
-    for ($i = 1; $i <= $num; $i++) {
-        if ($num % $i == 0) {
-            echo "<b>$i</b> ";   // divisor: en verde y negrita
-        } else {
-            echo "$i ";          // no es divisor: texto normal
+        for ($i = 1; $i <= $num; $i++) {
+            if ($num % $i == 0) {
+                echo "<b>$i</b> ";   // divisor: en verde y negrita
+            } else {
+                echo "$i ";          // no es divisor: texto normal
+            }
         }
-    }
-    ?>
+        ?>
+    </main>
 </body>
 
 </html>

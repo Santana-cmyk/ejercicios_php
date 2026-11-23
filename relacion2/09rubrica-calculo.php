@@ -1,3 +1,8 @@
+<!--
+  Nombre: Daniel Santana Bueno
+  Curso: 2º DAW
+  Descripción: Introduce cuatro notas y calcula la nota ponderada en la misma página.
+-->
 <!DOCTYPE html>
 <html lang="es">
 
@@ -10,11 +15,11 @@
         rel="stylesheet" />
 </head>
 
-<body class="p-3">
-    <header class="navbar">
-        <h1 class="h1 navbar-brand">Rúbrica de calificaciones</h1>
-        <h3 class="h3 nav-item">Daniel Santana Bueno</h3>
-        <a class="nav-link" href="index.html">Volver a la relacion 2</a>
+<body>
+    <header class="p-3 bg-light">
+        <h1 class="h3 mb-0">Rúbrica de calificaciones</h1>
+        <h2 class="h5 mb-0">Daniel Santana Bueno</h2>
+        <a href="index.html">Volver a la relación 2</a>
     </header>
     <?php
     $rubrica = [
@@ -31,23 +36,18 @@
 
     if ($esEnvio) {
         foreach ($rubrica as $evaluacion => $peso) {
-            if (
-                !isset($_POST[$evaluacion]) ||
-                !is_scalar($_POST[$evaluacion]) ||
-                !is_numeric($_POST[$evaluacion]) ||
-                $_POST[$evaluacion] < 0 ||
-                $_POST[$evaluacion] > 10
-            ) {
+            $nota = $_POST[$evaluacion] ?? "";
+            if (!is_numeric($nota) || $nota < 0 || $nota > 10) {
                 $errores[] = "Introduce una nota válida entre 0 y 10 para la evaluación $evaluacion.";
             } else {
-                $notas[$evaluacion] = $_POST[$evaluacion];
-                $notaFinal += $notas[$evaluacion] * $peso;
+                $notas[$evaluacion] = $nota;
+                $notaFinal += $nota * $peso;
             }
         }
     }
     ?>
 
-    <main class="container">
+    <main class="container py-4">
         <form action="" method="post">
             <?php foreach ($rubrica as $evaluacion => $peso) { ?>
                 <div class="mb-3">

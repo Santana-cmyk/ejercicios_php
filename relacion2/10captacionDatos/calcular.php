@@ -1,3 +1,8 @@
+<!--
+  Nombre: Daniel Santana Bueno
+  Curso: 2º DAW
+  Descripción: Calcula y muestra la nota ponderada con los datos recibidos del formulario.
+-->
 <!doctype html>
 <html lang="es">
 
@@ -10,15 +15,18 @@
         rel="stylesheet" />
 </head>
 
-<body class="p-3">
-    <header class="navbar">
-        <h1 class="navbar-brand">Rúbrica de calificaciones</h1>
-        <a class="nav-link" href="index.html">Volver al formulario</a>
+<body>
+    <header class="p-3 bg-light">
+        <h1 class="h3 mb-0">Rúbrica de calificaciones</h1>
+        <h2 class="h5 mb-0">Daniel Santana Bueno</h2>
+        <a href="index.html">Volver al formulario</a>
     </header>
 
-    <main class="container">
+    <main class="container py-4">
         <?php
-        if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        $enviado = ($_SERVER["REQUEST_METHOD"] ?? "") === "POST";
+        $error = "";
+        if ($enviado) {
             $rubrica = [
                 "inicial" => 0.10,
                 "primera" => 0.20,
@@ -28,9 +36,18 @@
 
             $notaFinal = 0;
             foreach ($rubrica as $evaluacion => $peso) {
-                $notaFinal += $_POST[$evaluacion] * $peso;
+                $nota = $_POST[$evaluacion] ?? "";
+                if (!is_numeric($nota) || $nota < 0 || $nota > 10) {
+                    $error = "Todas las notas deben estar entre 0 y 10.";
+                    break;
+                }
+                $notaFinal += $nota * $peso;
             }
+        }
         ?>
+        <?php if ($error !== "") { ?>
+            <p class="alert alert-danger"><?= $error ?></p>
+        <?php } elseif ($enviado) { ?>
             <div class="card">
                 <div class="card-body">
                     <h2 class="card-title">Resultado</h2>
@@ -42,9 +59,7 @@
                     <?php } ?>
                 </div>
             </div>
-        <?php
-        } else {
-        ?>
+        <?php } else { ?>
             <div class="alert alert-info" role="alert">
                 Accede desde el formulario para calcular la nota.
             </div>

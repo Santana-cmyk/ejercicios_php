@@ -1,3 +1,8 @@
+<!--
+  Nombre: Daniel Santana Bueno
+  Curso: 2º DAW
+  Descripción: 6. Muestra un listado de personas en una tabla con Bootstrap.
+-->
 <!doctype html>
 <html lang="es">
 
@@ -9,10 +14,14 @@
 </head>
 
 <body>
-
-    <main class="container mt-4">
-        <h1>Listado de personas</h1>
+    <header class="p-3 bg-light">
+        <h1 class="h3 mb-0">Listado de personas</h1>
+        <h2 class="h5 mb-0">Daniel Santana Bueno</h2>
         <a href="index.html">Volver a la relación 2</a>
+    </header>
+
+    <main class="container py-4">
+        
 
         <?php
         $personas = [

@@ -26,6 +26,11 @@
 </head>
 
 <body>
+    <header class="p-3 bg-light">
+        <h1 class="h3 mb-0">Temperaturas de la semana</h1>
+        <h2 class="h5 mb-0">Daniel Santana Bueno</h2>
+        <a href="index.html">Volver a la relación 1</a>
+    </header>
     <?php
         const TEMPERATURAS = [
         "Lunes"     => 25,
@@ -38,9 +43,7 @@
     ];
     ?>
 
-    <main class="container mt-4">
-        <h1>Temperaturas de la semana</h1>
-        <a href="index.html">Volver a la relación 1</a>
+    <main class="container py-4">
 
         <p class="mt-3">Temperatura del lunes: <?= TEMPERATURAS["Lunes"] ?> °C</p>
 

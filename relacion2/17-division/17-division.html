@@ -1,0 +1,71 @@
+<!--
+  Nombre: Daniel Santana Bueno
+  Curso: 2º DAW
+  Descripción: 17. Valida dos números naturales y permite mostrar el cociente, el resto o ambos mediante casillas de verificación.
+-->
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>División euclídea</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="p-3 bg-light">
+        <h1 class="h3 mb-0">División euclídea</h1>
+        <h2 class="h5 mb-0">Daniel Santana Bueno</h2>
+        <a href="../index.html">Volver a la relación 2</a>
+    </header>
+    <main class="container py-4">
+        <form action="17-division.php" method="post" novalidate>
+            <div class="mb-3">
+                <label for="dividendo" class="form-label">Dividendo</label>
+                <input type="number" class="form-control" id="dividendo" name="dividendo" min="0" required>
+            </div>
+            <div class="mb-3">
+                <label for="divisor" class="form-label">Divisor</label>
+                <input type="number" class="form-control" id="divisor" name="divisor" min="1" required>
+            </div>
+            <fieldset class="mb-3">
+                <legend class="fs-6">Operación</legend>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="cociente" name="cociente" value="1">
+                    <label class="form-check-label" for="cociente">Mostrar cociente</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="resto" name="resto" value="1">
+                    <label class="form-check-label" for="resto">Mostrar resto</label>
+                </div>
+            </fieldset>
+            <button type="submit" class="btn btn-primary">Calcular</button>
+        </form>
+        <p id="error" class="alert alert-danger mt-3 d-none" role="alert"></p>
+        <script>
+            const formulario = document.querySelector("form");
+            const error = document.getElementById("error");
+
+            formulario.addEventListener("submit", function (evento) {
+                error.classList.add("d-none");
+
+                const textoDividendo = document.getElementById("dividendo").value.trim();
+                const textoDivisor = document.getElementById("divisor").value.trim();
+                const dividendo = Number(textoDividendo);
+                const divisor = Number(textoDivisor);
+
+                if (textoDividendo === "" || textoDivisor === "" ||
+                    !Number.isSafeInteger(dividendo) || !Number.isSafeInteger(divisor) ||
+                    dividendo < 0 || divisor < 1) {
+                    evento.preventDefault();
+                    error.textContent = "Introduce un dividendo entero no negativo y un divisor entero positivo.";
+                    error.classList.remove("d-none");
+                } else if (!formulario.querySelector('input[type="checkbox"]:checked')) {
+                    evento.preventDefault();
+                    error.textContent = "Marca el cociente, el resto o ambos.";
+                    error.classList.remove("d-none");
+                }
+            });
+        </script>
+    </main>
+</body>
+</html>

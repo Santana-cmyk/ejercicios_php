@@ -1,3 +1,8 @@
+<!--
+  Nombre: Daniel Santana Bueno
+  Curso: 2º DAW
+  Descripción: Calcula y muestra una nota ponderada a partir de cuatro notas de ejemplo.
+-->
 <!DOCTYPE html>
 <html lang="es">
 
@@ -10,11 +15,11 @@
         rel="stylesheet" />
 </head>
 
-<body class="p-3">
-    <header class="navbar">
-        <h1 class="h1 nav-brand">Rúbrica de calificaciones</h1>
-        <h2 class="h2 nav-item">Daniel Santana Bueno</h2>
-        <a class="nav-item" href="index.html">Volver a la relacion 2</a>
+<body>
+    <header class="p-3 bg-light">
+        <h1 class="h3 mb-0">Rúbrica de calificaciones</h1>
+        <h2 class="h5 mb-0">Daniel Santana Bueno</h2>
+        <a href="index.html">Volver a la relación 2</a>
     </header>
     <?php
     $rubrica = [
@@ -34,7 +39,7 @@
     $notaFinal = 0;
     ?>
 
-    <main class="container ">
+    <main class="container py-4">
         <div class="card">
             <div class="card-body">
                 <h4 class="card-title">Calificaciones</h4>
@@ -42,7 +47,7 @@
                 <?php
                 foreach ($rubrica as $evaluacion => $peso) {
                     $nota = $notasAna[$evaluacion];
-                    $notaFinal += $nota * $peso; // nota multiplicada por su peso
+                    $notaFinal += $nota * $peso;
                     echo "<p>Evaluación $evaluacion: nota $nota (peso " . ($peso * 100) . " %)</p>";
                 }
 

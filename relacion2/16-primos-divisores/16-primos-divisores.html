@@ -1,0 +1,66 @@
+<!--
+  Nombre: Daniel Santana Bueno
+  Curso: 2º DAW
+  Descripción: 16. Valida un entero positivo y elige mediante botones de opción si quieres comprobar si es primo o mostrar sus divisores.
+-->
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Primos y divisores</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header class="p-3 bg-light">
+        <h1 class="h3 mb-0">Primos y divisores</h1>
+        <h2 class="h5 mb-0">Daniel Santana Bueno</h2>
+        <a href="../index.html">Volver a la relación 2</a>
+    </header>
+    <main class="container py-4">
+        <form action="16-primos-divisores.php" method="post" novalidate>
+            <div class="mb-3">
+                <label for="numero" class="form-label">Número entero positivo (hasta 1 000 000 000)</label>
+                <input type="number" class="form-control" id="numero" name="numero" min="1" max="1000000000" required>
+            </div>
+            <fieldset class="mb-3">
+                <legend class="fs-6">Operación</legend>
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" id="primo" name="operacion" value="primo">
+                    <label class="form-check-label" for="primo">Comprobar si es primo</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" id="divisores" name="operacion" value="divisores">
+                    <label class="form-check-label" for="divisores">Mostrar los divisores</label>
+                </div>
+            </fieldset>
+            <button type="submit" class="btn btn-primary">Calcular</button>
+        </form>
+        <p id="error" class="alert alert-danger mt-3 d-none" role="alert"></p>
+        <script>
+            const formulario = document.querySelector("form");
+            const error = document.getElementById("error");
+
+            formulario.addEventListener("submit", function (evento) {
+                error.classList.add("d-none");
+
+                const texto = document.getElementById("numero").value.trim();
+                const numero = Number(texto);
+
+                if (texto === "" || !Number.isSafeInteger(numero) || numero < 1 || numero > 1000000000) {
+                    evento.preventDefault();
+                    error.textContent = "Introduce un número entero entre 1 y 1000000000.";
+                    error.classList.remove("d-none");
+                } else if (!formulario.querySelector('input[name="operacion"]:checked')) {
+                    evento.preventDefault();
+                    error.textContent = "Selecciona una operación.";
+                    error.classList.remove("d-none");
+                }
+            });
+        </script>
+    </main>
+</body>
+
+</html>

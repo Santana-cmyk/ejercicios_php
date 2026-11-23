@@ -1,0 +1,66 @@
+<!--
+  Nombre: Daniel Santana Bueno
+  Curso: 2º DAW
+  Descripción: 13. Calcula la nota ponderada de cuatro evaluaciones y valida las notas con JavaScript.
+-->
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rúbrica de calificaciones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="p-3 bg-light">
+        <h1 class="h3 mb-0">Rúbrica de calificaciones</h1>
+        <h2 class="h5 mb-0">Daniel Santana Bueno</h2>
+        <a href="../index.html">Volver a la relación 2</a>
+    </header>
+    <main class="container py-4">
+        <form action="13rubrica-js.php" method="post" novalidate>
+            <div class="mb-3">
+                <label for="inicial" class="form-label">Inicial (10 %)</label>
+                <input type="number" class="form-control" id="inicial" name="inicial" min="0" max="10" step="any" required>
+            </div>
+            <div class="mb-3">
+                <label for="primera" class="form-label">Primera (20 %)</label>
+                <input type="number" class="form-control" id="primera" name="primera" min="0" max="10" step="any" required>
+            </div>
+            <div class="mb-3">
+                <label for="segunda" class="form-label">Segunda (30 %)</label>
+                <input type="number" class="form-control" id="segunda" name="segunda" min="0" max="10" step="any" required>
+            </div>
+            <div class="mb-3">
+                <label for="tercera" class="form-label">Tercera (40 %)</label>
+                <input type="number" class="form-control" id="tercera" name="tercera" min="0" max="10" step="any" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Calcular</button>
+        </form>
+        <p id="error" class="alert alert-danger mt-3 d-none" role="alert"></p>
+        <script>
+            const formulario = document.querySelector("form");
+            const error = document.getElementById("error");
+
+            formulario.addEventListener("submit", function (evento) {
+                error.classList.add("d-none");
+
+                const notas = formulario.querySelectorAll("input");
+
+                for (const campo of notas) {
+                    const texto = campo.value.trim();
+                    const nota = Number(texto);
+
+                    if (texto === "" || !Number.isFinite(nota) || nota < 0 || nota > 10) {
+                        evento.preventDefault();
+                        error.textContent = "Todas las notas deben estar entre 0 y 10.";
+                        error.classList.remove("d-none");
+                        campo.focus();
+                        break;
+                    }
+                }
+            });
+        </script>
+    </main>
+</body>
+</html>
