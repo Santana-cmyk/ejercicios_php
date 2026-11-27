@@ -1,24 +1,18 @@
-<!--
-  Nombre: Daniel Santana Bueno
-  Curso: 2º DAW
-  Descripción: 12. Pide el nombre, el correo y las notas de cuatro evaluaciones. Valida el formulario con HTML y calcula la nota ponderada.
--->
 <!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Rúbrica de calificaciones con correo</title>
+    <title>Rúbrica de calificaciones</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
     <header class="p-3 bg-light">
-        <h1 class="h3 mb-0">Rúbrica de calificaciones con correo</h1>
-        <h2 class="h5 mb-0">Daniel Santana Bueno</h2>
+        <h1 class="h3 mb-0">Rúbrica de calificaciones</h1>
         <a href="../index.html">Volver a la relación 2</a>
     </header>
     <main class="container py-4">
-        <form action="12rubrica_Correo.php" method="post">
+        <form id="formulario" action="<?= htmlspecialchars("12rubrica_Correo.php", ENT_QUOTES, "UTF-8") ?>" method="post">
             <div class="mb-3">
                 <label for="nombre" class="form-label">Nombre</label>
                 <input type="text" class="form-control" id="nombre" name="nombre" required>
@@ -26,6 +20,23 @@
             <div class="mb-3">
                 <label for="correo" class="form-label">Correo electrónico</label>
                 <input type="email" class="form-control" id="correo" name="correo" required>
+            </div>
+            <div class="mb-3">
+                <label for="tipoDocumento" class="form-label">Tipo de documento</label>
+                <select class="form-select" id="tipoDocumento" name="tipoDocumento" required>
+                    <option value="">Selecciona el documento</option>
+                    <option value="dni">DNI</option>
+                    <option value="nie">NIE</option>
+                    <option value="tie">TIE</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="documento" class="form-label">Número de DNI o NIE</label>
+                <input type="text" class="form-control" id="documento" name="documento" required>
+            </div>
+            <div class="mb-3" id="grupoSoporte">
+                <label for="soporte" class="form-label">Número de soporte TIE (por ejemplo, E00235566)</label>
+                <input type="text" class="form-control" id="soporte" name="soporte">
             </div>
             <div class="mb-3">
                 <label for="inicial" class="form-label">Inicial (10 %)</label>
@@ -43,8 +54,50 @@
                 <label for="tercera" class="form-label">Tercera (40 %)</label>
                 <input type="number" class="form-control" id="tercera" name="tercera" min="0" max="10" step="any" required>
             </div>
+            <div id="aviso" class="alert alert-danger d-none"></div>
             <button type="submit" class="btn btn-primary">Calcular</button>
         </form>
     </main>
+    <script>
+        var tipoDocumento = document.getElementById("tipoDocumento");
+        var grupoSoporte = document.getElementById("grupoSoporte");
+        var soporte = document.getElementById("soporte");
+        var formulario = document.getElementById("formulario");
+        var aviso = document.getElementById("aviso");
+
+        function documentoValido(tipo, documento) {
+            var letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+            documento = documento.toUpperCase().replace(/\s/g, "");
+            if (tipo === "dni") {
+                return /^\d{8}[A-Z]$/.test(documento) && letras[parseInt(documento.substring(0, 8), 10) % 23] === documento[8];
+            }
+            if (tipo === "nie" || tipo === "tie") {
+                var nie = documento.replace(/^X/, "0").replace(/^Y/, "1").replace(/^Z/, "2");
+                return /^[XYZ]\d{7}[A-Z]$/.test(documento) && letras[parseInt(nie.substring(0, 8), 10) % 23] === nie[8];
+            }
+            return false;
+        }
+
+        tipoDocumento.addEventListener("change", function () {
+            var esTie = tipoDocumento.value === "tie";
+            grupoSoporte.classList.toggle("d-none", !esTie);
+            soporte.required = esTie;
+        });
+
+        formulario.addEventListener("submit", function (evento) {
+            var correo = document.getElementById("correo").value.trim();
+            var documento = document.getElementById("documento").value.trim();
+            var esCorreoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
+            var esDocumentoValido = documentoValido(tipoDocumento.value, documento);
+            var esSoporteValido = tipoDocumento.value !== "tie" || /^E\d{8}$/i.test(soporte.value.trim());
+            if (!esCorreoValido || !esDocumentoValido || !esSoporteValido) {
+                evento.preventDefault();
+                aviso.textContent = "Revisa el correo, el documento y el número de soporte TIE.";
+                aviso.classList.remove("d-none");
+            }
+        });
+
+        grupoSoporte.classList.add("d-none");
+    </script>
 </body>
 </html>

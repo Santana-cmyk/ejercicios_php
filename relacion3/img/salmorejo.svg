@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#f8ece7"/>
+  <ellipse cx="320" cy="210" rx="190" ry="95" fill="#fff"/>
+  <ellipse cx="320" cy="198" rx="155" ry="65" fill="#d9654c"/>
+  <circle cx="280" cy="185" r="13" fill="#fff1df"/>
+  <circle cx="340" cy="215" r="12" fill="#fff1df"/>
+  <circle cx="380" cy="180" r="11" fill="#fff1df"/>
+  <text x="320" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#263238">Salmorejo</text>
+</svg>

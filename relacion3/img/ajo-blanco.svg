@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#f4f0e5"/>
+  <ellipse cx="320" cy="210" rx="190" ry="95" fill="#fff"/>
+  <ellipse cx="320" cy="198" rx="155" ry="65" fill="#f7f4e9"/>
+  <circle cx="270" cy="185" r="12" fill="#b9a36e"/>
+  <circle cx="340" cy="215" r="12" fill="#b9a36e"/>
+  <circle cx="380" cy="180" r="12" fill="#b9a36e"/>
+  <text x="320" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#263238">Ajo Blanco</text>
+</svg>
