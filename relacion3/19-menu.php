@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="es">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Menús sugeridos</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+
 <body>
     <main class="container py-4">
         <a href="index.html">Volver a la relación 3</a>
@@ -56,4 +58,5 @@
         <?php } ?>
     </main>
 </body>
+
 </html>
